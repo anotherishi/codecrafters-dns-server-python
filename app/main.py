@@ -14,7 +14,7 @@ def main():
             question = Question("codecrafters.io", 1, 1).to_bytes()
             answer = Answer(56, 4, "192.168.1.1")
 
-            response = header + question
+            response = header + question + question + answer
             udp_socket.sendto(response, source)
 
         except Exception as e:
