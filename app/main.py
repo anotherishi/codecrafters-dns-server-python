@@ -80,6 +80,7 @@ def main():
 
             buf, source = udp_socket.recvfrom(512)
             response = Header(1234, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0).to_bytes()
+            print(bin(int.from_bytes(response)))
 
             udp_socket.sendto(response, source)
 
