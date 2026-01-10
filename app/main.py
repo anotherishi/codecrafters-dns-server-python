@@ -10,7 +10,16 @@ def main():
     while True:
         try:
             buf, source = udp_socket.recvfrom(512)
-            header = Header(1234, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0).to_bytes()
+
+            _id = buf[0] << 8 | buf[1]
+            opcode = (buf[2] >> 3) & 0b1111
+            rd = buf[2] & 0b1
+            rcode = 0 if opcode == 0 else 4
+            print(_id)
+
+            header = Header(
+                _id, 1, opcode, 0, 0, rd, 0, 0, rcode, 1, 1, 0, 0
+            ).to_bytes()
             question = Question("codecrafters.io", 1, 1).to_bytes()
             answer = Answer(56, 4, "192.168.1.1").to_bytes()
 
