@@ -34,7 +34,12 @@ class Header:
 
         self.word_0 = ID.to_bytes(2, "big")
         self.word_1 = (
-            (((((QR << 4 | OPCODE) << 1 | AA) << 1 | TC) << 1 | RD) << 1 | RA) << 3 | Z
+            (
+                (((((QR << 4 | OPCODE) << 1 | AA) << 1 | TC) << 1 | RD) << 1 | RA) << 3
+                | Z
+            )
+            << 4
+            | RCODE
         ).to_bytes(2, "big")
         self.word_2 = QDCOUNT.to_bytes(2, "big")
         self.word_3 = ANCOUNT.to_bytes(2, "big")
@@ -42,22 +47,21 @@ class Header:
         self.word_5 = ARCOUNT.to_bytes(2, "big")
 
     def to_bytes(self):
-        # return int(
-        #     self.ID
-        #     + self.QR
-        #     + self.OPCODE
-        #     + self.AA
-        #     + self.TC
-        #     + self.RD
-        #     + self.RA
-        #     + self.Z
-        #     + self.RCODE
-        #     + self.QDCOUNT
-        #     + self.ANCOUNT
-        #     + self.NSCOUNT
-        #     + self.ARCOUNT,
-        #     2,
-        # ).to_bytes(12, "big")
+        print(
+            self.ID
+            + self.QR
+            + self.OPCODE
+            + self.AA
+            + self.TC
+            + self.RD
+            + self.RA
+            + self.Z
+            + self.RCODE
+            + self.QDCOUNT
+            + self.ANCOUNT
+            + self.NSCOUNT
+            + self.ARCOUNT
+        )
         return b"".join(
             [
                 self.word_0,
