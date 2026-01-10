@@ -58,7 +58,7 @@ class Question:
         self._class = _class.to_bytes(2)
 
     def to_bytes(self):
-        return self.name + self.type + self._class
+        return self.name + self.type + self._class + (0).to_bytes(1)
 
 
 def main():
