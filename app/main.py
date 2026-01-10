@@ -32,21 +32,39 @@ class Header:
         self.NSCOUNT = bin(NSCOUNT)[2:].zfill(16)
         self.ARCOUNT = bin(ARCOUNT)[2:].zfill(16)
 
+        self.word_0 = ID.to_bytes(2, "big")
+        self.word_1 = QR << 5
+
+    def to_bytes(self):
+        return int(
+            self.ID
+            + self.QR
+            + self.OPCODE
+            + self.AA
+            + self.TC
+            + self.RD
+            + self.RA
+            + self.Z
+            + self.RCODE
+            + self.QDCOUNT
+            + self.ANCOUNT
+            + self.NSCOUNT
+            + self.ARCOUNT,
+            2,
+        ).to_bytes(12, "big")
+
 
 def main():
-    # You can use print statements as follows for debugging, they'll be visible when running tests.
-    print("Logs from your program will appear here!")
-
-    # TODO: Uncomment the code below to pass the first stage
-    #
     udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     udp_socket.bind(("127.0.0.1", 2053))
 
     while True:
         try:
-            buf, source = udp_socket.recvfrom(512)
+            print("start listening")
 
-            response = b""
+            buf, source = udp_socket.recvfrom(512)
+            print(buf.decode("utf-8"))
+            response = Header(1234, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0).to_bytes()
 
             udp_socket.sendto(response, source)
 
