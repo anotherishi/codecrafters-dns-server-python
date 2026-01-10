@@ -1,6 +1,38 @@
 import socket
 
 
+class Header:
+    def __init__(
+        self,
+        ID,
+        QR,
+        OPCODE,
+        AA,
+        TC,
+        RD,
+        RA,
+        Z,
+        RCODE,
+        QDCOUNT,
+        ANCOUNT,
+        NSCOUNT,
+        ARCOUNT,
+    ):
+        self.ID = bin(ID)[2:].zfill(16)
+        self.QR = bin(QR)[2:].zfill(1)
+        self.OPCODE = bin(OPCODE)[2:].zfill(4)
+        self.AA = bin(AA)[2:].zfill(1)
+        self.TC = bin(TC)[2:].zfill(1)
+        self.RD = bin(RD)[2:].zfill(1)
+        self.RA = bin(RA)[2:].zfill(1)
+        self.Z = bin(Z)[2:].zfill(3)
+        self.RCODE = bin(RCODE)[2:].zfill(4)
+        self.QDCOUNT = bin(QDCOUNT)[2:].zfill(16)
+        self.ANCOUNT = bin(ANCOUNT)[2:].zfill(16)
+        self.NSCOUNT = bin(NSCOUNT)[2:].zfill(16)
+        self.ARCOUNT = bin(ARCOUNT)[2:].zfill(16)
+
+
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!")
@@ -9,14 +41,15 @@ def main():
     #
     udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     udp_socket.bind(("127.0.0.1", 2053))
-    
+
     while True:
         try:
             buf, source = udp_socket.recvfrom(512)
-    
+
             response = b""
-    
+
             udp_socket.sendto(response, source)
+
         except Exception as e:
             print(f"Error receiving data: {e}")
             break
