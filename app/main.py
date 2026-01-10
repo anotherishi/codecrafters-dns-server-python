@@ -33,10 +33,15 @@ class Header:
         self.ARCOUNT = bin(ARCOUNT)[2:].zfill(16)
 
         self.word_0 = ID.to_bytes(2, "big")
-        self.word_1 = QR << 5
+        self.word_1 = ((((((QR << 4 | OPCODE) << 1 | AA) << 1 | TC) << 1 | RD) << 1 | RA) << 3 | Z).to_bytes(2, "big")
+        self.word_2 = QDCOUNT.to_bytes(2, "big")
+        self.word_3 = ANCOUNT.to_bytes(2, "big")
+        self.word_4 = NSCOUNT.to_bytes(2, "big")
+        self.word_5 = ARCOUNT.to_bytes(2, "big")
+
 
     def to_bytes(self):
-        return int(
+        # return int(
             self.ID
             + self.QR
             + self.OPCODE
