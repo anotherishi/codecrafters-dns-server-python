@@ -45,6 +45,22 @@ class Header:
         )
 
 
+class Question:
+    def __init__(self, name, _type, _class):
+        (self.dom, self.tld) = name.split(".")
+        self.name = (
+            len(self.dom).to_bytes(1)
+            + bytes(dom)
+            + len(self.tld).to_bytes(1)
+            + bytes(tld)
+        )
+        self.type = _type.to_bytes(2)
+        self._class = _class.to_bytes(2)
+
+    def to_bytes(self):
+        return self.name + self.type + self._class
+
+
 def main():
     udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     udp_socket.bind(("127.0.0.1", 2053))
@@ -52,7 +68,9 @@ def main():
     while True:
         try:
             buf, source = udp_socket.recvfrom(512)
-            response = Header(1234, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0).to_bytes()
+            header = Header(1234, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0).to_bytes()
+            question = Question("codecrafters.io", 1, 1).to_bytes()
+            response = header + question
             udp_socket.sendto(response, source)
 
         except Exception as e:
