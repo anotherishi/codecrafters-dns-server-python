@@ -53,12 +53,12 @@ class Question:
             + bytes(self.dom, "utf-8")
             + len(self.tld).to_bytes(1)
             + bytes(self.tld, "utf-8")
-        )
+        ) + (0).to_bytes(1)
         self.type = _type.to_bytes(2)
         self._class = _class.to_bytes(2)
 
     def to_bytes(self):
-        return self.name + self.type + self._class + (0).to_bytes(1)
+        return self.name + self.type + self._class
 
 
 def main():
