@@ -50,9 +50,9 @@ class Question:
         (self.dom, self.tld) = name.split(".")
         self.name = (
             len(self.dom).to_bytes(1)
-            + bytes(self.dom)
+            + bytes(self.dom, "utf-8")
             + len(self.tld).to_bytes(1)
-            + bytes(self.tld)
+            + bytes(self.tld, "utf-8")
         )
         self.type = _type.to_bytes(2)
         self._class = _class.to_bytes(2)
