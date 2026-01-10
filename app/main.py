@@ -59,7 +59,14 @@ class Header:
         #     2,
         # ).to_bytes(12, "big")
         return b"".join(
-            self.word_0, self.word_1, self.word_2, self.word_3, self.word_4, self.word_5
+            [
+                self.word_0,
+                self.word_1,
+                self.word_2,
+                self.word_3,
+                self.word_4,
+                self.word_5,
+            ]
         )
 
 
@@ -72,7 +79,6 @@ def main():
             print("start listening")
 
             buf, source = udp_socket.recvfrom(512)
-            print(buf.decode("utf-8"))
             response = Header(1234, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0).to_bytes()
 
             udp_socket.sendto(response, source)
