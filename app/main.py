@@ -15,12 +15,16 @@ def main():
             opcode = (buf[2] >> 3) & 0b1111
             rd = buf[2] & 0b1
             rcode = 0 if opcode == 0 else 4
-            print(_id)
+            reply = buf[12:]
+            null_idx = reply.find(0)
+            name = reply[:null_idx]
+
+            print(name)
 
             header = Header(
                 _id, 1, opcode, 0, 0, rd, 0, 0, rcode, 1, 1, 0, 0
             ).to_bytes()
-            question = Question("codecrafters.io", 1, 1).to_bytes()
+            question = Question2(name, 1, 1).to_bytes()
             answer = Answer(56, 4, "192.168.1.1").to_bytes()
 
             response = header + question + question + answer

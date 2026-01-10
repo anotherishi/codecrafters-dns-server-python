@@ -44,18 +44,25 @@ class Header:
 
 class Question:
     def __init__(self, name, _type, _class):
-        (self.dom, self.tld) = name.split(".")
-        self.name = (
-            len(self.dom).to_bytes(1)
-            + bytes(self.dom, "utf-8")
-            + len(self.tld).to_bytes(1)
-            + bytes(self.tld, "utf-8")
-        ) + (0).to_bytes(1)
+        self.name = b''
+        for i in name.split("."):
+            self.name += (len(i).to_bytes(1) + bytes(i, "utf-8"))
+        self.name += (0).to_bytes(1)
         self.type = _type.to_bytes(2)
         self._class = _class.to_bytes(2)
 
     def to_bytes(self):
         return self.name + self.type + self._class
+
+class Question2:
+    def __init__(self, name, _type, _class):
+        self.name = name + (0).to_bytes(1)
+        self.type = _type.to_bytes(2)
+        self._class = _class.to_bytes(2)
+
+    def to_bytes(self):
+        return self.name + self.type + self._class
+
 
 
 class Answer:
